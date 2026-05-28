@@ -463,17 +463,59 @@ app.layout = html.Div(style={"backgroundColor": BG, "minHeight": "100vh", "fontF
 
     # Key findings
     html.Div(style={**CARD, "borderLeft": f"5px solid {RED}"}, children=[
-        html.H3("Key findings & analyst notes", style={"color": TEXT, "fontSize": "14px", "fontWeight": "500", "margin": "0 0 16px", "textTransform": "uppercase", "letterSpacing": "0.05em"}),
-        *[html.Div([html.P(text, style={"fontSize": "13px", "color": TEXT, "lineHeight": "1.7", "margin": "0"})],
-                   style={"borderLeft": f"3px solid {RED}", "paddingLeft": "12px", "marginBottom": "14px"})
-          for text in [
-              "2014 was the deadliest single year on record (22,873 deaths), but the Buhari era (2015–2023) produced the highest cumulative fatality toll at 59,279 — nearly double the Jonathan era. The crisis did not begin in 2014; it deepened over time.",
-              "The 2020–2025 period saw a significant shift in the geography of violence. While the northeast remained dangerous, the Middle Belt (Plateau, Benue, Kaduna) emerged as the new epicentre, with Christians bearing a disproportionate share of civilian casualties from Fulani militant attacks.",
-              "Christian casualties remain highly contested between sources. Open Doors estimates ~4,000–5,000 per year (2020–2024). Intersociety estimates up to 8,222 in 2023 alone. Amnesty International reported ~10,000 killed in Benue and Plateau alone since May 2023. The true figure lies between these estimates — all sources agree the crisis is severe.",
-              "The Tinubu administration inherited a deeply broken security architecture. In its first year alone, 4,556 fatalities and 7,086 abductions were recorded (ACLED/Premium Times). The Borno Yelewata massacre (280 killed, June 2025) and Benue attacks (85 killed in one week, June 2025) show the crisis is ongoing.",
-              "Underreporting is a structural problem. The NBS Crime Experienced and Security Perception Survey (CESPS) estimated 614,937 people killed between May 2023 and April 2024 — far exceeding conflict event databases. This reflects homicides, communal violence, and incidents not captured by ACLED or security trackers.",
-              "Sources cited in this dashboard include: ACLED, PMC/Injury Prevention, US State Dept Religious Freedom Reports, Open Doors World Watch List, Intersociety, Amnesty International, EUAA, Nextier, Council on Foreign Relations Nigeria Security Tracker, BSIL, Within Nigeria, and The Conversation.",
-          ]
+        html.H3("Key findings & analyst notes", style={"color": TEXT, "fontSize": "14px", "fontWeight": "500", "margin": "0 0 20px", "textTransform": "uppercase", "letterSpacing": "0.05em"}),
+        *[html.Div([
+            html.Div(style={"display": "flex", "alignItems": "flex-start", "gap": "14px"}, children=[
+                html.Div(style={
+                    "minWidth": "36px", "height": "36px", "borderRadius": "50%",
+                    "background": accent, "display": "flex", "alignItems": "center",
+                    "justifyContent": "center", "fontWeight": "500", "fontSize": "14px",
+                    "color": "#fff", "flexShrink": "0", "marginTop": "2px"
+                }, children=str(idx + 1)),
+                html.Div([
+                    html.P(title, style={"fontSize": "13px", "fontWeight": "500", "color": accent, "margin": "0 0 4px"}),
+                    html.P(body, style={"fontSize": "13px", "color": TEXT, "lineHeight": "1.75", "margin": "0"}),
+                ])
+            ]),
+        ], style={
+            "background": bg,
+            "borderRadius": "8px",
+            "padding": "14px 16px",
+            "marginBottom": "12px",
+            "borderLeft": f"4px solid {accent}"
+        })
+        for idx, (title, body, accent, bg) in enumerate([
+            (
+                "Deadliest year vs deadliest era",
+                "2014 was the deadliest single year (22,873 deaths) driven by Boko Haram's peak expansion and the Chibok abduction. But the Buhari era (2015–2023) produced the highest cumulative toll at 59,279 fatalities — nearly double the Jonathan era. The crisis did not peak and end in 2014; it deepened and shifted over time.",
+                RED, "#fdf2f2"
+            ),
+            (
+                "The Middle Belt became the new epicentre (2020–2025)",
+                "While the northeast remained dangerous, the Middle Belt (Plateau, Benue, Kaduna) emerged as the deadliest zone from 2020 onward. Christians in farming communities bore a disproportionate share of civilian casualties through coordinated Fulani militant attacks, mass displacement, and church burnings.",
+                ORANGE, "#fef9f0"
+            ),
+            (
+                "Christian casualties — a contested but undeniable crisis",
+                "Open Doors estimates ~4,000–5,000 Christians killed per year (2020–2024), making Nigeria responsible for ~90% of global Christian persecution deaths. Intersociety estimates up to 8,222 in 2023 alone. Amnesty International reported ~10,000 killed in Benue and Plateau since May 2023. Plateau Governor Mutfwang called the attacks 'genocide.' All sources agree the scale is severe.",
+                AMBER, "#fefdf0"
+            ),
+            (
+                "The Tinubu administration — crisis inherited, crisis ongoing",
+                "Tinubu inherited a broken security architecture. In year one alone: 4,556 fatalities and 7,086 abductions (ACLED/Premium Times). Major massacres continued — Plateau Christmas 2023 (200+ killed), Benue Yelewata June 2025 (280 killed), Benue one-week attacks June 2025 (85 killed). ACLED noted a Boko Haram resurgence in Q1 2026.",
+                DARK_RED, "#fdf0f0"
+            ),
+            (
+                "Underreporting is a structural problem",
+                "Conflict databases capture only a fraction of actual deaths. The NBS Crime Experienced and Security Perception Survey (CESPS) estimated 614,937 people killed between May 2023 and April 2024 — far exceeding ACLED or security tracker figures. The true death toll across the full 2014–2026 period is almost certainly several times higher than reported figures suggest.",
+                NAVY, "#f0f4fa"
+            ),
+            (
+                "Data sources & transparency",
+                "Sources: ACLED · PMC/Injury Prevention · US State Dept Religious Freedom Reports · Open Doors World Watch List · Intersociety · Amnesty International · EUAA · Nextier · CFR Nigeria Security Tracker · BSIL · Within Nigeria/NBS · The Conversation. All figures are reported/estimated — true totals are likely higher.",
+                GRAY, "#f5f5f5"
+            ),
+        ])
         ]
     ]),
 
@@ -487,6 +529,5 @@ app.layout = html.Div(style={"backgroundColor": BG, "minHeight": "100vh", "fontF
 # =============================================================================
 # RUN
 # =============================================================================
-server = app.server
 if __name__ == "__main__":
-    app.run(debug=False, host="0.0.0.0", port=8050)
+    app.run(debug=True)
